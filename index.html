@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Rhythm</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1 class="site-title">Study Rhythm</h1>
+      </header>
+
+      <nav class="tab">
+        <button class="tab-button active" data-tab="todoapp-tabs">
+          <i class="fas fa-list"></i> To-Do List
+        </button>
+        <button class="tab-button" data-tab="timer-tabs">
+          <i class="fas fa-clock"></i> Study Timer
+        </button>
+        <button class="tab-button" data-tab="tracker-tabs">
+          <i class="fas fa-chart-line"></i> Habit Tracker
+        </button>
+      </nav>
+
+      <main class="apps-container">
+        <section class="todoapp-tabs active">
+          <div class="todoapp">
+            <h1 class="section-title">To-Do App</h1>
+          </div>
+          <div class="stats-container">
+            <div class="stats-info">
+              <h3>You Can Do It!</h3>
+              <div id="progressbar">
+                <div id="progress"></div>
+              </div>
+            </div>
+            <div class="stats-num">
+              <p id="num">0 / 0</p>
+            </div>
+          </div>
+          <form class="input-area">
+            <input
+              type="text"
+              name="task-input"
+              placeholder="Новая задача..."
+            />
+            <button type="submit" id="add-btn">
+              <i class="fa-solid fa-circle-plus"></i>
+            </button>
+          </form>
+          <todo-container>
+            <ul id="task-list"></ul>
+          </todo-container>
+        </section>
+
+        <section class="timer-tabs">
+          <div class="studytimer">
+            <h1 class="section-title">Study Timer</h1>
+          </div>
+          <div class="timer-controls">
+            <input type="number" id="minutes-input" min="1" max="120" value="25" placeholder="мин">
+            <span>:</span>
+            <input type="number" id="seconds-input" min="0" max="59" value="0" placeholder="сек">
+          </div>
+          <div class="timer-display">25:00</div>
+          <div class="control-btns">
+            <button id="startBtn">Start</button>
+            <button id="stopBtn">Stop</button>
+            <button id="resetBtn">Reset</button>
+          </div>
+        </section>
+
+        <section class="tracker-tabs">
+          <div class="habittracker">
+            <h1 class="section-title">Habit Tracker</h1>
+          </div>
+
+          <div class="habit-stats">
+            <div class="stat-card">
+              <h3>Текущая серия</h3>
+              <div class="stat-number" id="currentStreak">0 дней</div>
+            </div>
+            <div class="stat-card">
+              <h3>Всего выполнено</h3>
+              <div class="stat-number" id="totalCompleted">0 раз</div>
+            </div>
+          </div>
+
+          <form class="habit-input-area">
+            <input
+              type="text"
+              name="habit-input"
+              placeholder="Новая привычка..."
+            />
+            <button type="submit" id="add-habit-btn">
+              <i class="fa-solid fa-circle-plus"></i>
+            </button>
+          </form>
+
+          <div class="habits-container">
+            <ul id="habits-list"></ul>
+          </div>
+        </section>
+      </main>
+      <script src="script.js"></script>
+    </div>
+  </body>
+</html>
